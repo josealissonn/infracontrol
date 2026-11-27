@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Equipamentos', 'equipamentos', ~{::section})}">
+
+<body>
+
+<section>
+
+    <div class="d-flex justify-content-between
+                align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">Equipamentos</h2>
+
+            <p class="text-secondary mb-0">
+                Gerencie os ativos de infraestrutura de TI.
+            </p>
+
+        </div>
+
+        <a th:href="@{/equipamentos/novo}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-lg me-2"></i>
+            Novo equipamento
+
+        </a>
+
+    </div>
+
+    <div id="mensagemEquipamento"
+         class="alert d-none"
+         role="alert">
+    </div>
+
+    <!-- Filtros -->
+
+    <div class="card p-3 mb-4">
+
+        <form id="formFiltros">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-5">
+
+                    <label for="filtroNome"
+                           class="form-label fw-semibold">
+
+                        Pesquisar equipamento
+
+                    </label>
+
+                    <input type="text"
+                           id="filtroNome"
+                           class="form-control"
+                           placeholder="Fabricante ou modelo">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label for="filtroStatus"
+                           class="form-label fw-semibold">
+
+                        Status
+
+                    </label>
+
+                    <select id="filtroStatus"
+                            class="form-select">
+
+                        <option value="">Todos os status</option>
+                        <option value="EM_OPERACAO">Em operação</option>
+                        <option value="EM_MANUTENCAO">Em manutenção</option>
+                        <option value="EM_ESTOQUE">Em estoque</option>
+                        <option value="DESATIVADO">Desativado</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3 d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-search"></i>
+                        Filtrar
+
+                    </button>
+
+                    <button type="button"
+                            id="btnLimparFiltros"
+                            class="btn btn-outline-secondary">
+
+                        Limpar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Listagem -->
+
+    <div class="card p-4">
+
+        <h5 class="fw-bold mb-3">
+            Equipamentos cadastrados
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Patrimônio</th>
+                        <th>Equipamento</th>
+                        <th>Categoria</th>
+                        <th>Setor</th>
+                        <th>Endereço MAC</th>
+                        <th>Status</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="tabelaEquipamentos">
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="text-center text-secondary py-5">
+
+                            Carregando equipamentos...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="text-secondary small">
+
+            Total de equipamentos encontrados:
+            <strong id="totalEquipamentos">—</strong>
+
+        </div>
+
+    </div>
+
+    <script th:src="@{/js/equipamentos.js}" defer></script>
+
+</section>
+
+</body>
+</html>

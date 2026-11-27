@@ -1,0 +1,173 @@
+
+:root {
+    --sidebar: #14243b;
+    --primary: #2563eb;
+    --background: #f1f5f9;
+    --text: #1e293b;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background-color: var(--sidebar);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    color: white;
+    overflow-y: auto;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 700;
+    padding: 10px;
+}
+
+.brand i {
+    color: #60a5fa;
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    color: #94a3b8;
+    padding-left: 10px;
+    margin-bottom: 30px;
+}
+
+.sidebar .nav-link {
+    color: #cbd5e1;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.sidebar .nav-link i {
+    margin-right: 12px;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #243b55;
+    color: white;
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 10px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.main-content {
+    margin-left: 240px;
+    min-height: 100vh;
+}
+
+.topbar {
+    background-color: white;
+    padding: 18px 30px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+.content {
+    padding: 30px;
+}
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.stat-card {
+    border-top: 4px solid var(--primary);
+    height: 100%;
+}
+
+.stat-card h2 {
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+.stat-card i {
+    font-size: 22px;
+}
+
+.stat-success {
+    border-top-color: #16a34a;
+}
+
+.stat-warning {
+    border-top-color: #d97706;
+}
+
+.stat-info {
+    border-top-color: #0891b2;
+}
+
+.stat-danger {
+    border-top-color: #dc2626;
+}
+
+.table th {
+    color: #64748b;
+    font-weight: 600;
+    background-color: #f8fafc;
+}
+
+.btn {
+    border-radius: 6px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+        padding: 15px 8px;
+    }
+
+    .brand span,
+    .brand-subtitle,
+    .sidebar .nav-link span,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar .nav-link {
+        text-align: center;
+        padding: 13px 5px;
+    }
+
+    .sidebar .nav-link i {
+        margin-right: 0;
+    }
+
+    .main-content {
+        margin-left: 70px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+}

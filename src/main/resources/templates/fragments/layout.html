@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(titulo, pagina, conteudo)">
+
+<head>
+	<meta th:name="${_csrf.parameterName}"
+	      th:content="${_csrf.token}">
+
+	<script th:src="@{/js/security.js}"></script>
+	
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title th:text="${titulo + ' | InfraControl'}">
+        InfraControl
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-hdd-network"></i>
+            <span>InfraControl</span>
+        </div>
+
+        <div class="brand-subtitle">
+            GESTÃO DE ATIVOS DE TI
+        </div>
+
+        <nav class="nav flex-column">
+
+            <a class="nav-link"
+               th:href="@{/dashboard}"
+               th:classappend="${pagina == 'dashboard' ? 'active' : ''}">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+			<a th:href="@{/relatorios}"
+			   class="nav-link"
+			   th:classappend="${pagina == 'relatorios'} ? 'active' : ''">
+
+			    <i class="bi bi-file-earmark-bar-graph"></i>
+			    <span>Relatórios</span>
+
+			</a>
+			
+            <a class="nav-link"
+               th:href="@{/equipamentos}"
+               th:classappend="${pagina == 'equipamentos' ? 'active' : ''}">
+                <i class="bi bi-pc-display"></i>
+                <span>Equipamentos</span>
+            </a>
+
+            <a class="nav-link"
+               th:href="@{/categorias}"
+               th:classappend="${pagina == 'categorias' ? 'active' : ''}">
+                <i class="bi bi-tags"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a class="nav-link"
+               th:href="@{/setores}"
+               th:classappend="${pagina == 'setores' ? 'active' : ''}">
+                <i class="bi bi-building"></i>
+                <span>Setores</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            InfraControl &copy; 2026
+            <div>Versão 1.0</div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar d-flex
+                       justify-content-between
+                       align-items-center">
+
+            <span>
+                InfraControl /
+                <strong th:text="${titulo}"></strong>
+            </span>
+
+            <span>
+                <i class="bi bi-person-circle me-2"></i>
+                TI
+            </span>
+
+        </header>
+
+        <div class="content">
+
+            <div th:if="${sucesso}"
+                 class="alert alert-success alert-dismissible fade show">
+
+                <i class="bi bi-check-circle me-2"></i>
+                <span th:text="${sucesso}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+            <div th:if="${erro}"
+                 class="alert alert-danger alert-dismissible fade show">
+
+                <i class="bi bi-exclamation-circle me-2"></i>
+                <span th:text="${erro}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+            <div th:replace="${conteudo}"></div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

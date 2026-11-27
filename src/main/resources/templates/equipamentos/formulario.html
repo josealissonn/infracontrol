@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Cadastro de equipamento', 'equipamentos', ~{::section})}">
+
+<body>
+
+<section>
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold"
+            th:text="${equipamentoId == null ? 'Novo equipamento' : 'Editar equipamento'}">
+        </h2>
+
+        <p class="text-secondary">
+            Preencha as informações do ativo de TI.
+        </p>
+
+    </div>
+
+    <div id="mensagemEquipamento"
+         class="alert d-none"
+         role="alert">
+    </div>
+
+    <div class="card p-4">
+
+        <form id="formEquipamento">
+
+            <input type="hidden"
+                   id="equipamentoId"
+                   th:value="${equipamentoId}">
+
+            <h5 class="fw-bold mb-3">
+                Identificação do equipamento
+            </h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+
+                    <label for="patrimonio"
+                           class="form-label fw-semibold">
+
+                        Patrimônio *
+
+                    </label>
+
+                    <input type="text"
+                           id="patrimonio"
+                           class="form-control"
+                           maxlength="50"
+                           placeholder="Ex.: PAT-001"
+                           required>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label for="fabricante"
+                           class="form-label fw-semibold">
+
+                        Fabricante *
+
+                    </label>
+
+                    <input type="text"
+                           id="fabricante"
+                           class="form-control"
+                           maxlength="100"
+                           placeholder="Ex.: Dell"
+                           required>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label for="modelo"
+                           class="form-label fw-semibold">
+
+                        Modelo *
+
+                    </label>
+
+                    <input type="text"
+                           id="modelo"
+                           class="form-control"
+                           maxlength="100"
+                           placeholder="Ex.: OptiPlex 7090"
+                           required>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label for="numeroSerie"
+                           class="form-label fw-semibold">
+
+                        Número de série
+
+                    </label>
+
+                    <input type="text"
+                           id="numeroSerie"
+                           class="form-control"
+                           maxlength="100">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label for="enderecoMac"
+                           class="form-label fw-semibold">
+
+                        Endereço MAC
+
+                    </label>
+
+                    <input type="text"
+                           id="enderecoMac"
+                           class="form-control"
+                           maxlength="17"
+                           placeholder="AA:BB:CC:DD:EE:FF">
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="form-text">
+
+                        O nome do equipamento será gerado
+                        automaticamente a partir do fabricante e modelo.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h5 class="fw-bold mb-3">
+                Classificação e localização
+            </h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+
+                    <label for="categoria"
+                           class="form-label fw-semibold">
+
+                        Categoria *
+
+                    </label>
+
+                    <select id="categoria"
+                            class="form-select"
+                            required>
+
+                        <option value="">Carregando...</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label for="setor"
+                           class="form-label fw-semibold">
+
+                        Setor *
+
+                    </label>
+
+                    <select id="setor"
+                            class="form-select"
+                            required>
+
+                        <option value="">Carregando...</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label for="status"
+                           class="form-label fw-semibold">
+
+                        Status *
+
+                    </label>
+
+                    <select id="status"
+                            class="form-select"
+                            required>
+
+                        <option value="">Selecione</option>
+                        <option value="EM_OPERACAO">Em operação</option>
+                        <option value="EM_MANUTENCAO">Em manutenção</option>
+                        <option value="EM_ESTOQUE">Em estoque</option>
+                        <option value="DESATIVADO">Desativado</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-end gap-2">
+
+                <a th:href="@{/equipamentos}"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Voltar
+
+                </a>
+
+                <button type="submit"
+                        id="btnSalvarEquipamento"
+                        class="btn btn-primary"
+                        disabled>
+
+                    <i class="bi bi-check-lg me-2"></i>
+                    Salvar equipamento
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <script th:src="@{/js/equipamentos.js}" defer></script>
+
+</section>
+
+</body>
+</html>

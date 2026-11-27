@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Dashboard', 'dashboard', ~{::section})}">
+
+<body>
+
+<section>
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Dashboard</h2>
+        <p class="text-secondary">
+            Visão geral dos ativos de infraestrutura de TI.
+        </p>
+    </div>
+
+    <div id="erroDashboard"
+         class="alert alert-danger d-none">
+
+        Não foi possível carregar os indicadores.
+        Atualize a página e tente novamente.
+
+    </div>
+
+    <!-- Indicadores -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md">
+
+            <div class="card stat-card p-3 h-100">
+
+                <i class="bi bi-pc-display fs-3 text-primary"></i>
+
+                <p class="text-secondary mt-2 mb-1">
+                    Total de ativos
+                </p>
+
+                <h2 class="fw-bold" id="total">—</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md">
+
+            <div class="card stat-card stat-success p-3 h-100">
+
+                <i class="bi bi-check-circle fs-3 text-success"></i>
+
+                <p class="text-secondary mt-2 mb-1">
+                    Em operação
+                </p>
+
+                <h2 class="fw-bold" id="emOperacao">—</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md">
+
+            <div class="card stat-card stat-warning p-3 h-100">
+
+                <i class="bi bi-tools fs-3 text-warning"></i>
+
+                <p class="text-secondary mt-2 mb-1">
+                    Em manutenção
+                </p>
+
+                <h2 class="fw-bold" id="emManutencao">—</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md">
+
+            <div class="card stat-card stat-info p-3 h-100">
+
+                <i class="bi bi-box-seam fs-3 text-info"></i>
+
+                <p class="text-secondary mt-2 mb-1">
+                    Em estoque
+                </p>
+
+                <h2 class="fw-bold" id="emEstoque">—</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md">
+
+            <div class="card stat-card stat-danger p-3 h-100">
+
+                <i class="bi bi-x-circle fs-3 text-danger"></i>
+
+                <p class="text-secondary mt-2 mb-1">
+                    Desativados
+                </p>
+
+                <h2 class="fw-bold" id="desativados">—</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Distribuição dos equipamentos -->
+
+        <div class="col-lg-7">
+
+            <div class="card p-4 h-100">
+
+                <h5 class="fw-bold mb-4">
+                    Distribuição dos equipamentos
+                </h5>
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Em operação</span>
+                        <strong id="quantidadeOperacao">—</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div id="barraOperacao"
+                             class="progress-bar bg-success"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Em manutenção</span>
+                        <strong id="quantidadeManutencao">—</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div id="barraManutencao"
+                             class="progress-bar bg-warning"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Em estoque</span>
+                        <strong id="quantidadeEstoque">—</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div id="barraEstoque"
+                             class="progress-bar bg-info"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Desativados</span>
+                        <strong id="quantidadeDesativados">—</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div id="barraDesativados"
+                             class="progress-bar bg-danger"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Acesso rápido -->
+
+        <div class="col-lg-5">
+
+            <div class="card p-4 h-100">
+
+                <h5 class="fw-bold mb-4">
+                    Acesso rápido
+                </h5>
+
+                <div class="d-grid gap-3">
+
+                    <a th:href="@{/equipamentos/novo}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Novo equipamento
+
+                    </a>
+
+                    <a th:href="@{/equipamentos}"
+                       class="btn btn-outline-primary">
+
+                        <i class="bi bi-pc-display me-2"></i>
+                        Gerenciar equipamentos
+
+                    </a>
+
+                    <a th:href="@{/categorias}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-tags me-2"></i>
+                        Gerenciar categorias
+
+                    </a>
+
+                    <a th:href="@{/setores}"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-building me-2"></i>
+                        Gerenciar setores
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script th:src="@{/js/dashboard.js}" defer></script>
+
+</section>
+
+</body>
+</html>
